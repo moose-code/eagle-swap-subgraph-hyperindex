@@ -1,0 +1,63 @@
+# PancakeSwap V2 Factory - PairCreated event
+type PairCreatedEvent {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  contract_address: String!
+  token0: String!
+  token1: String!
+  pair: String!
+  pairIndex: BigInt!
+}
+
+# PancakeSwap V3 Factory - PoolCreated event
+type PoolCreatedEvent {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  contract_address: String!
+  token0: String!
+  token1: String!
+  fee: BigInt!
+  tickSpacing: BigInt!
+  pool: String!
+}
+
+# PancakeSwap V2 Pair - Sync event
+type SyncEvent {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  contract_address: String!
+  reserve0: BigInt!
+  reserve1: BigInt!
+}
+
+# PancakeSwap V2 Pair - Swap event
+type SwapEvent {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  contract_address: String!
+  sender: String!
+  amount0In: BigInt!
+  amount1In: BigInt!
+  amount0Out: BigInt!
+  amount1Out: BigInt!
+  to: String!
+}
+
+# PancakeSwap V3 Pool - Swap event
+type SwapV3Event {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  contract_address: String!
+  sender: String!
+  recipient: String!
+  amount0: BigInt!
+  amount1: BigInt!
+  sqrtPriceX96: BigInt!
+  liquidity: BigInt!
+  tick: BigInt!
+}

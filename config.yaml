@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: eagle-swap-hyperindex
+description: Eagle Swap Indexer (PancakeSwap V2 & V3 on BSC)
+
+contracts:
+  # Factory contracts (static)
+  - name: PancakeFactoryV2
+    handler: src/EventHandlers.ts
+    events:
+      - event: "PairCreated(address indexed token0, address indexed token1, address pair, uint256)"
+
+  - name: PancakeFactoryV3
+    handler: src/EventHandlers.ts
+    events:
+      - event: "PoolCreated(address indexed token0, address indexed token1, uint24 indexed fee, int24 tickSpacing, address pool)"
+
+  # Template contracts (dynamic - no address, registered dynamically)
+  - name: PancakePairV2
+    handler: src/EventHandlers.ts
+    events:
+      - event: "Sync(uint112 reserve0, uint112 reserve1)"
+      - event: "Swap(address indexed sender, uint256 amount0In, uint256 amount1In, uint256 amount0Out, uint256 amount1Out, address indexed to)"
+
+  - name: PancakePoolV3
+    handler: src/EventHandlers.ts
+    events:
+      - event: "Swap(address indexed sender, address indexed recipient, int256 amount0, int256 amount1, uint160 sqrtPriceX96, uint128 liquidity, int24 tick)"
+
+chains:
+  - id: 56 # BSC
+    start_block: 71552000
+    contracts:
+      - name: PancakeFactoryV2
+        address:
+          - 0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73
+      - name: PancakeFactoryV3
+        address:
+          - 0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865
+      # Dynamic contracts (no address - registered via contractRegister)
+      - name: PancakePairV2
+      - name: PancakePoolV3
+
+address_format: lowercase
